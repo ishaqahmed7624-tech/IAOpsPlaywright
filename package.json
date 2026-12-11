@@ -1,0 +1,31 @@
+{
+  "name": "playwrightautomationia",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  
+  "scripts": {
+    "regression": "npx playwright test",
+    "webtest": "npx playwright test --grep @Web",
+    "APItests": "npx playwright test --grep @API",
+    "edge": "npx playwright test --config playwright.config1.js --project=edge"
+  },
+
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+
+  "devDependencies": {
+    "@azure/identity": "^4.14.1",
+    "@azure/playwright": "^1.1.6",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^25.7.0",
+    "allure-playwright": "^3.15.0",
+    "typescript": "^7.0.2"
+  },
+
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}
