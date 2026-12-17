@@ -1,9 +1,9 @@
 name: Playwright Tests
 on:
   push:
-    branches: [ main, master ]
+    branches: [ mainIA, master ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ mainIA, master ]
 jobs:
   test:
     timeout-minutes: 60
@@ -15,10 +15,16 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      
+    - name: Azure login
+      uses: azure/login@v3
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALSIA }}
+        
     - name: Run Playwright tests
-      run: npx playwright test
+      env:
+        PLAYWRIGHT_SERVICE_URL: ${{vars.PLAYWRIGHT_SERVICE_URL}}
+      run: npx playwright test --config=playwright.service.config.js --workers=4
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
