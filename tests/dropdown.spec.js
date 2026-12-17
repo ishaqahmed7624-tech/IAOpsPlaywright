@@ -23,6 +23,7 @@ test('dropwone check',async ({page})=>
 
     test('child window handles', async ({page})=>
 {
+    //calendar azure git flow check
     /*const context=await browser.newContext();
     const page=await context.newPage();*/
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/");   
